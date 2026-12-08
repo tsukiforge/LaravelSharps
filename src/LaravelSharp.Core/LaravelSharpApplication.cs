@@ -46,26 +46,45 @@ public static class LaravelSharpCoreExtensions
             }
             catch (BadHttpRequestException exception)
             {
-                context.Response.StatusCode = exception.StatusCode;
                 if (!context.Response.HasStarted)
                 {
+                    context.Response.StatusCode = exception.StatusCode;
                     await context.Response.WriteAsJsonAsync(new
                     {
                         error = exception.Message
                     });
                 }
+                else
+                {
+                    app.Services.GetRequiredService<ILoggerFactory>()
+                        .CreateLogger("LaravelSharp")
+                        .LogWarning(exception, "Bad HTTP request occurred after the response started");
+                }
             }
             catch (Exception exception)
             {
                 var environment = app.Services.GetService<LaravelSharpEnvironment>();
-                if (environment?.IsProduction == true)
+                if (!context.Response.HasStarted)
                 {
-                    context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-                    await context.Response.WriteAsJsonAsync(new { error = "Internal server error" });
+                    if (environment?.IsProduction == true)
+                    {
+                        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                        await context.Response.WriteAsJsonAsync(new { error = "Internal server error" });
+                    }
+                    else
+                    {
+                        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                        await context.Response.WriteAsJsonAsync(new
+                        {
+                            error = exception.Message
+                        });
+                    }
                 }
                 else
                 {
-                    throw;
+                    app.Services.GetRequiredService<ILoggerFactory>()
+                        .CreateLogger("LaravelSharp")
+                        .LogError(exception, "Unhandled exception occurred after the response started");
                 }
 
                 app.Services.GetRequiredService<ILoggerFactory>()

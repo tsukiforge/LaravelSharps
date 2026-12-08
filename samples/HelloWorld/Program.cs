@@ -8,7 +8,9 @@ var app = builder.Build();
 app.UseLaravelSharp();
 app.UseLaravelSharpHttp();
 
-LaravelSharp.Route.Get("/", () => Response.Json(new
+LaravelSharp.Route.Get("/", () => Response.Html(WelcomePage.Render()));
+
+LaravelSharp.Route.Get("/api/welcome", () => Response.Json(new
 {
     message = "Welcome to LaravelSharp!"
 }));

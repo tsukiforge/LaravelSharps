@@ -10,6 +10,25 @@ LaravelSharp adalah framework aplikasi web modular berbasis C# yang dibangun di 
 
 ## Bahasa Indonesia
 
+### Sharps CLI
+
+LaravelSharp menyediakan executable .NET tool bernama **sharps**:
+
+```bash
+dotnet pack tools/LaravelSharp.CLI/LaravelSharp.CLI.csproj --configuration Release --output artifacts
+dotnet tool install --global --add-source ./artifacts LaravelSharp.CLI --version 1.0.0
+
+dotnet sharps about
+dotnet sharps new MyApp
+dotnet sharps serve
+dotnet sharps serve --host 0.0.0.0 --port 9000
+dotnet sharps make:controller UserController
+dotnet sharps make:model User
+dotnet sharps route:list
+```
+
+Server development menggunakan `localhost:8000` secara default. Tekan `Ctrl+C` untuk menghentikan server.
+
 ### Tentang
 
 LaravelSharp bertujuan menghadirkan pengalaman pengembangan yang bersih dan produktif bagi pengembang C#. Repositori ini saat ini mengimplementasikan fondasi **v0.1 - Phase 1**.
@@ -40,7 +59,8 @@ dotnet run --project samples/HelloWorld
 
 Setelah aplikasi berjalan, contoh route yang tersedia:
 
-- `GET /` mengembalikan respons JSON sambutan.
+- `GET /` menampilkan halaman Welcome LaravelSharp dalam HTML.
+- `GET /api/welcome` mengembalikan JSON sambutan.
 - `GET /users/{id}` mengikat parameter integer dari URL lalu mengembalikan JSON.
 
 Contoh penggunaan routing:
@@ -50,16 +70,16 @@ using LaravelSharp;
 
 LaravelSharp.Route.Get("/", () =>
 {
-    return Response.Json(new
-    {
-        message = "Welcome to LaravelSharp!"
-    });
+    return Response.Html(WelcomePage.Render());
 });
+
+LaravelSharp.Route.Get("/api/welcome", () =>
+    Response.Json(new { message = "Welcome to LaravelSharp!" }));
 
 LaravelSharp.Route.Get("/users/{id}", (int id) =>
 {
     return Response.Json(new { id });
-});
+}).Where("id", "int").Name("users.show");
 ```
 
 ### CLI
@@ -115,6 +135,25 @@ Project ini dilisensikan di bawah [MIT License](LICENSE).
 
 ## English
 
+### Sharps CLI
+
+LaravelSharp provides a .NET tool executable named **sharps**:
+
+```bash
+dotnet pack tools/LaravelSharp.CLI/LaravelSharp.CLI.csproj --configuration Release --output artifacts
+dotnet tool install --global --add-source ./artifacts LaravelSharp.CLI --version 1.0.0
+
+dotnet sharps about
+dotnet sharps new MyApp
+dotnet sharps serve
+dotnet sharps serve --host 0.0.0.0 --port 9000
+dotnet sharps make:controller UserController
+dotnet sharps make:model User
+dotnet sharps route:list
+```
+
+The development server defaults to `localhost:8000`. Press `Ctrl+C` to stop it.
+
 ### About
 
 LaravelSharp aims to provide C# developers with a clean and productive development experience. This repository currently implements the **v0.1 - Phase 1** foundation.
@@ -145,7 +184,8 @@ dotnet run --project samples/HelloWorld
 
 Available example routes:
 
-- `GET /` returns a welcome JSON response.
+- `GET /` renders the LaravelSharp Welcome Page as HTML.
+- `GET /api/welcome` returns welcome JSON.
 - `GET /users/{id}` binds an integer route parameter and returns JSON.
 
 Routing example:
@@ -155,16 +195,16 @@ using LaravelSharp;
 
 LaravelSharp.Route.Get("/", () =>
 {
-    return Response.Json(new
-    {
-        message = "Welcome to LaravelSharp!"
-    });
+    return Response.Html(WelcomePage.Render());
 });
+
+LaravelSharp.Route.Get("/api/welcome", () =>
+    Response.Json(new { message = "Welcome to LaravelSharp!" }));
 
 LaravelSharp.Route.Get("/users/{id}", (int id) =>
 {
     return Response.Json(new { id });
-});
+}).Where("id", "int").Name("users.show");
 ```
 
 ### CLI

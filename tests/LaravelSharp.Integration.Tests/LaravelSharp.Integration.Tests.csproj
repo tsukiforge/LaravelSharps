@@ -23,6 +23,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\..\src\LaravelSharp.Core\LaravelSharp.Core.csproj" />
     <ProjectReference Include="..\..\src\LaravelSharp.Http\LaravelSharp.Http.csproj" />
+    <ProjectReference Include="..\..\src\LaravelSharp.Middleware\LaravelSharp.Middleware.csproj" />
     <ProjectReference Include="..\..\src\LaravelSharp.Routing\LaravelSharp.Routing.csproj" />
   </ItemGroup>
 

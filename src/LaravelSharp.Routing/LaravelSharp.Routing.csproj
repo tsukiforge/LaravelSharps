@@ -9,6 +9,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\LaravelSharp.Http\LaravelSharp.Http.csproj" />
+    <ProjectReference Include="..\LaravelSharp.Middleware\LaravelSharp.Middleware.csproj" />
   </ItemGroup>
 
 </Project>

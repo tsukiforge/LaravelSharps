@@ -43,4 +43,44 @@ public sealed class RouteTests
         Assert.Equal(["GET", "POST", "PUT", "PATCH", "DELETE"],
             Route.Routes.Select(route => route.Method));
     }
+
+    [Fact]
+    public void Named_Route_Is_Registered()
+    {
+        Route.Reset();
+
+        Route.Get("/users", () => Results.Ok()).Name("users.index");
+
+        Assert.Equal("users.index", Assert.Single(Route.Routes).Name);
+    }
+
+    [Fact]
+    public void Constraint_Is_Applied_To_Pattern()
+    {
+        Route.Reset();
+
+        Route.Get("/users/{id}", () => Results.Ok()).Where("id", "int");
+
+        Assert.Equal("/users/{id:int}", Assert.Single(Route.Routes).Pattern);
+    }
+
+    [Fact]
+    public void Duplicate_Route_Is_Rejected()
+    {
+        Route.Reset();
+        Route.Get("/users", () => Results.Ok());
+
+        Assert.Throws<InvalidOperationException>(() =>
+            Route.Get("/users", () => Results.Ok()));
+    }
+
+    [Fact]
+    public void Duplicate_Named_Route_Is_Rejected()
+    {
+        Route.Reset();
+        Route.Get("/a", () => Results.Ok()).Name("same");
+
+        Assert.Throws<InvalidOperationException>(() =>
+            Route.Get("/b", () => Results.Ok()).Name("same"));
+    }
 }

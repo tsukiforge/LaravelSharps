@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelSharp;
@@ -34,6 +35,23 @@ public static class LaravelSharpHttpExtensions
                 await next(context);
             });
         }
+
+        app.Use(async (context, next) =>
+        {
+            await next(context);
+            if (context.Response.HasStarted) return;
+
+            if (context.Response.StatusCode == StatusCodes.Status404NotFound)
+            {
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsJsonAsync(new { error = "Not found" });
+            }
+            else if (context.Response.StatusCode == StatusCodes.Status405MethodNotAllowed)
+            {
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsJsonAsync(new { error = "Method not allowed" });
+            }
+        });
 
         return app;
     }

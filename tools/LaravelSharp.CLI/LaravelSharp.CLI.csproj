@@ -5,6 +5,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>dotnet-sharps</ToolCommandName>
+    <PackageId>LaravelSharp.CLI</PackageId>
+    <AssemblyName>dotnet-sharps</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

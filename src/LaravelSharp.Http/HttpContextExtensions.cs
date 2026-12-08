@@ -54,5 +54,8 @@ public static class Response
             ? Results.Redirect(location, permanent: true)
             : Results.Redirect(location);
 
+    public static IResult Html(string html, int statusCode = StatusCodes.Status200OK) =>
+        Results.Content(html, "text/html; charset=utf-8", null, statusCode);
+
     public static IResult Status(int statusCode) => Results.StatusCode(statusCode);
 }
