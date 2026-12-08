@@ -1,0 +1,11 @@
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.AssemblyInfoInputs.cache
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.AssemblyInfo.cs
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.csproj.CoreCompileInputs.cache
+/workspaces/codespaces-blank/src/LaravelSharp.Core/bin/Debug/net10.0/LaravelSharp.Core.deps.json
+/workspaces/codespaces-blank/src/LaravelSharp.Core/bin/Debug/net10.0/LaravelSharp.Core.dll
+/workspaces/codespaces-blank/src/LaravelSharp.Core/bin/Debug/net10.0/LaravelSharp.Core.pdb
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.dll
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/refint/LaravelSharp.Core.dll
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.pdb
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/ref/LaravelSharp.Core.dll
