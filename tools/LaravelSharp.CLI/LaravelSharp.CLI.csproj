@@ -13,6 +13,10 @@
 
   <ItemGroup>
     <PackageReference Include="System.CommandLine" />
+    <EmbeddedResource Include="..\..\src\Website\Ui\Welcome.html"
+                      LogicalName="LaravelSharp.CLI.Website.Welcome.html" />
+    <EmbeddedResource Include="..\..\src\Website\style\app.css"
+                      LogicalName="LaravelSharp.CLI.Website.app.css" />
   </ItemGroup>
 
 </Project>

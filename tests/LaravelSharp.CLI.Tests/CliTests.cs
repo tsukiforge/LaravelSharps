@@ -22,11 +22,14 @@ public sealed class CliTests
         var appName = "CliSmoke_" + Guid.NewGuid().ToString("N");
         try
         {
-            var create = await RunCliAsync($"new {appName} --template api", repoRoot);
+            var create = await RunCliAsync($"new {appName}", repoRoot);
             Assert.Equal(0, create.ExitCode);
 
             var project = Path.Combine(repoRoot, appName, $"{appName}.csproj");
             Assert.True(File.Exists(project));
+            Assert.True(File.Exists(Path.Combine(repoRoot, appName, "Program.cs")));
+            Assert.True(File.Exists(Path.Combine(repoRoot, appName, "Views", "Welcome.html")));
+            Assert.True(File.Exists(Path.Combine(repoRoot, appName, "wwwroot", "css", "app.css")));
 
             var build = await RunDotNetAsync($"build \"{project}\"", repoRoot);
             Assert.Equal(0, build.ExitCode);
@@ -64,7 +67,7 @@ public sealed class CliTests
         var port = GetFreePort();
         try
         {
-            var create = await RunCliAsync($"new {appName} --template api", repoRoot);
+            var create = await RunCliAsync($"new {appName}", repoRoot);
             Assert.Equal(0, create.ExitCode);
 
             var startInfo = new ProcessStartInfo
@@ -81,11 +84,14 @@ public sealed class CliTests
 
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
             string? body = null;
+            string? mediaType = null;
             for (var attempt = 0; attempt < 300; attempt++)
             {
                 try
                 {
-                    body = await client.GetStringAsync($"http://127.0.0.1:{port}/");
+                    using var response = await client.GetAsync($"http://127.0.0.1:{port}/");
+                    body = await response.Content.ReadAsStringAsync();
+                    mediaType = response.Content.Headers.ContentType?.MediaType;
                     break;
                 }
                 catch (HttpRequestException)
@@ -95,6 +101,7 @@ public sealed class CliTests
             }
 
             Assert.Contains("LaravelSharp", body);
+            Assert.Equal("text/html", mediaType);
             if (!server.HasExited)
             {
                 server.Kill(entireProcessTree: true);

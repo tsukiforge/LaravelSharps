@@ -1,257 +1,139 @@
 # LaravelSharp
 
-> "The elegance of Laravel, powered by C#."
+> **The elegance of Laravel, powered by C#.**
 
-LaravelSharp adalah framework aplikasi web modular berbasis C# yang dibangun di atas ASP.NET Core. Framework ini menyediakan routing dan respons yang terinspirasi Laravel dengan tetap mempertahankan perilaku yang eksplisit dan aman secara tipe.
+LaravelSharp is a modular .NET 10 web framework. Its v0.1 foundation provides HTTP hosting, routing, middleware, a development CLI, and a customizable starter web project.
 
 [Bahasa Indonesia](#bahasa-indonesia) | [English](#english)
 
----
-
 ## Bahasa Indonesia
 
-### Sharps CLI
+### Mulai cepat
 
-LaravelSharp menyediakan executable .NET tool bernama **sharps**:
+Pastikan .NET 10 SDK terpasang, lalu buat dan jalankan proyek:
 
 ```bash
-dotnet pack tools/LaravelSharp.CLI/LaravelSharp.CLI.csproj --configuration Release --output artifacts
-dotnet tool install --global --add-source ./artifacts LaravelSharp.CLI --version 1.0.0
+dotnet sharps new MyApp
+cd MyApp
+dotnet run
+```
 
-dotnet sharps about
+Buka `http://localhost:8000`. Tekan `Ctrl+C` di terminal untuk menghentikan server. Untuk port lain: `dotnet sharps serve --port 9000`.
+
+### File yang diubah untuk membangun aplikasi
+
+| File/folder | Kegunaan |
+|---|---|
+| `Program.cs` | Startup, service, middleware, dan route aplikasi. Tambahkan endpoint di sini. |
+| `Views/Welcome.html` | Struktur dan konten HTML halaman awal. |
+| `wwwroot/css/app.css` | Gaya visual: warna, layout, font, dan responsive UI. |
+| `Controllers/` | Class controller buatan pengguna. Belum otomatis dipetakan ke route. |
+| `Models/` | Class model buatan pengguna. Belum terhubung ke ORM/database. |
+| `framework/` | Snapshot framework agar app dapat dibuild mandiri; bukan tempat mengatur UI. |
+
+Ubah HTML/CSS untuk menyesuaikan desain. Ubah `Program.cs` untuk route atau perilaku server. Jika aplikasi mendefinisikan `GET /`, route itu akan menggantikan Welcome Page fallback.
+
+Panduan langkah demi langkah: [Panduan Proyek](src/Website/Documentation/PROJECT_GUIDE.md).
+
+### Perintah Sharps
+
+```bash
 dotnet sharps new MyApp
 dotnet sharps serve
 dotnet sharps serve --host 0.0.0.0 --port 9000
 dotnet sharps make:controller UserController
 dotnet sharps make:model User
 dotnet sharps route:list
+dotnet sharps about
 ```
 
-Server development menggunakan `localhost:8000` secara default. Tekan `Ctrl+C` untuk menghentikan server.
-
-### Tentang
-
-LaravelSharp bertujuan menghadirkan pengalaman pengembangan yang bersih dan produktif bagi pengembang C#. Repositori ini saat ini mengimplementasikan fondasi **v0.1 - Phase 1**.
-
-Lihat [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) untuk daftar fitur yang selesai, sedang dikerjakan, dan direncanakan.
-
-### Persyaratan
-
-- .NET 10 SDK
-- Git
-- Linux, macOS, atau Windows
-
-### Memulai
+Untuk memakai command dari checkout source, gunakan `dotnet run --project tools/LaravelSharp.CLI -- <command>`. Instalasi sebagai global tool dari paket lokal:
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+dotnet pack tools/LaravelSharp.CLI/LaravelSharp.CLI.csproj -c Release -o artifacts
+dotnet tool install --global --add-source ./artifacts LaravelSharp.CLI --version 1.0.0
+```
+
+### Login, register, reset password, dan blog
+
+Bagian [status fitur web](src/Website/Documentation/FEATURE_STATUS.md) mendokumentasikan Login, Register, Reset Password, dan Blog beserta hal yang harus tersedia. Semua fitur tersebut **belum diimplementasikan**: belum ada autentikasi, penyimpanan akun, database/ORM, atau CRUD blog. Jangan gunakan starter ini untuk menerima kredensial nyata.
+
+Seluruh materi website—UI, CSS, JavaScript opsional, dokumentasi, dan sample—dikumpulkan di [`src/Website/`](src/Website/README.md). Modul framework tetap terpisah di `src/LaravelSharp.*`.
+
+File master Welcome Page ada di `src/Website/Ui/Welcome.html` dan `src/Website/style/app.css`. Generator menyalinnya ke `Views/Welcome.html` dan `wwwroot/css/app.css` pada setiap proyek baru.
+
+### Build dan test repository
+
+```bash
 dotnet restore LaravelSharp.sln
-dotnet build LaravelSharp.sln
-dotnet test LaravelSharp.sln
+dotnet build LaravelSharp.sln --no-restore
+dotnet test LaravelSharp.sln --no-build
 ```
 
-### Menjalankan Contoh Hello World
-
-```bash
-dotnet run --project samples/HelloWorld
-```
-
-Setelah aplikasi berjalan, contoh route yang tersedia:
-
-- `GET /` menampilkan halaman Welcome LaravelSharp dalam HTML.
-- `GET /api/welcome` mengembalikan JSON sambutan.
-- `GET /users/{id}` mengikat parameter integer dari URL lalu mengembalikan JSON.
-
-Contoh penggunaan routing:
-
-```csharp
-using LaravelSharp;
-
-LaravelSharp.Route.Get("/", () =>
-{
-    return Response.Html(WelcomePage.Render());
-});
-
-LaravelSharp.Route.Get("/api/welcome", () =>
-    Response.Json(new { message = "Welcome to LaravelSharp!" }));
-
-LaravelSharp.Route.Get("/users/{id}", (int id) =>
-{
-    return Response.Json(new { id });
-}).Where("id", "int").Name("users.show");
-```
-
-### CLI
-
-```bash
-# Menampilkan informasi framework
-dotnet run --project tools/LaravelSharp.CLI -- about
-
-# Membuat proyek API baru
-dotnet run --project tools/LaravelSharp.CLI -- new MyApp --template api
-
-# Menjalankan server proyek
-dotnet run --project tools/LaravelSharp.CLI -- serve --project MyApp/MyApp.csproj --urls http://127.0.0.1:5092
-
-# Menampilkan bantuan
-dotnet run --project tools/LaravelSharp.CLI -- --help
-```
-
-Template yang tersedia:
-
-- `web`
-- `api`
-- `minimal`
-
-### Struktur Repositori
-
-```text
-src/
-  LaravelSharp.Core/
-  LaravelSharp.Http/
-  LaravelSharp.Routing/
-  LaravelSharp.Middleware/
-tools/
-  LaravelSharp.CLI/
-tests/
-  LaravelSharp.Routing.Tests/
-  LaravelSharp.Integration.Tests/
-samples/
-  HelloWorld/
-docs/
-templates/
-```
-
-### Kontribusi
-
-Kontribusi sangat diterima. Sebelum mengirim perubahan, baca [CONTRIBUTING.md](CONTRIBUTING.md) lalu jalankan build dan seluruh test.
-
-### Lisensi
-
-Project ini dilisensikan di bawah [MIT License](LICENSE).
-
----
+Status implementasi dan batasan lain: [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## English
 
-### Sharps CLI
+### Quick start
 
-LaravelSharp provides a .NET tool executable named **sharps**:
+Install the .NET 10 SDK, then create and run a project:
 
 ```bash
-dotnet pack tools/LaravelSharp.CLI/LaravelSharp.CLI.csproj --configuration Release --output artifacts
-dotnet tool install --global --add-source ./artifacts LaravelSharp.CLI --version 1.0.0
+dotnet sharps new MyApp
+cd MyApp
+dotnet run
+```
 
-dotnet sharps about
+Open `http://localhost:8000`. Press `Ctrl+C` in the terminal to stop the server. To use another port: `dotnet sharps serve --port 9000`.
+
+### Where to customize your app
+
+| File/folder | Purpose |
+|---|---|
+| `Program.cs` | Startup, services, middleware, and application routes. Add endpoints here. |
+| `Views/Welcome.html` | Welcome page HTML structure and content. |
+| `wwwroot/css/app.css` | Visual styling: colors, layout, typography, and responsive UI. |
+| `Controllers/` | User-created controller classes. They are not auto-mapped to routes yet. |
+| `Models/` | User-created model classes. They are not connected to an ORM/database yet. |
+| `framework/` | Portable framework source snapshot used to build independently; not for UI customization. |
+
+Edit HTML/CSS to customize the design, and `Program.cs` to change routes or server behavior. An application-defined `GET /` takes priority over the framework Welcome Page fallback.
+
+See the full [Project Guide](src/Website/Documentation/PROJECT_GUIDE.md).
+
+### Sharps commands
+
+```bash
 dotnet sharps new MyApp
 dotnet sharps serve
 dotnet sharps serve --host 0.0.0.0 --port 9000
 dotnet sharps make:controller UserController
 dotnet sharps make:model User
 dotnet sharps route:list
+dotnet sharps about
 ```
 
-The development server defaults to `localhost:8000`. Press `Ctrl+C` to stop it.
-
-### About
-
-LaravelSharp aims to provide C# developers with a clean and productive development experience. This repository currently implements the **v0.1 - Phase 1** foundation.
-
-See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for completed, in-progress, and planned features.
-
-### Requirements
-
-- .NET 10 SDK
-- Git
-- Linux, macOS, or Windows
-
-### Getting Started
+To run commands from a source checkout, use `dotnet run --project tools/LaravelSharp.CLI -- <command>`. Install the global tool from a local package:
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+dotnet pack tools/LaravelSharp.CLI/LaravelSharp.CLI.csproj -c Release -o artifacts
+dotnet tool install --global --add-source ./artifacts LaravelSharp.CLI --version 1.0.0
+```
+
+### Login, register, password reset, and blog
+
+The [web feature status](src/Website/Documentation/FEATURE_STATUS.md) documents Login, Register, Password Reset, and Blog, including their prerequisites. These features are **not implemented yet**: authentication, account storage, database/ORM, and blog CRUD are not available. Do not use this starter to accept real credentials.
+
+All website materials—UI, CSS, optional JavaScript, documentation, and samples—are gathered in [`src/Website/`](src/Website/README.md). Framework modules remain separate under `src/LaravelSharp.*`.
+
+The master Welcome Page files are `src/Website/Ui/Welcome.html` and `src/Website/style/app.css`. The generator copies them to `Views/Welcome.html` and `wwwroot/css/app.css` in each new project.
+
+### Build and test the repository
+
+```bash
 dotnet restore LaravelSharp.sln
-dotnet build LaravelSharp.sln
-dotnet test LaravelSharp.sln
+dotnet build LaravelSharp.sln --no-restore
+dotnet test LaravelSharp.sln --no-build
 ```
 
-### Run the Hello World Sample
-
-```bash
-dotnet run --project samples/HelloWorld
-```
-
-Available example routes:
-
-- `GET /` renders the LaravelSharp Welcome Page as HTML.
-- `GET /api/welcome` returns welcome JSON.
-- `GET /users/{id}` binds an integer route parameter and returns JSON.
-
-Routing example:
-
-```csharp
-using LaravelSharp;
-
-LaravelSharp.Route.Get("/", () =>
-{
-    return Response.Html(WelcomePage.Render());
-});
-
-LaravelSharp.Route.Get("/api/welcome", () =>
-    Response.Json(new { message = "Welcome to LaravelSharp!" }));
-
-LaravelSharp.Route.Get("/users/{id}", (int id) =>
-{
-    return Response.Json(new { id });
-}).Where("id", "int").Name("users.show");
-```
-
-### CLI
-
-```bash
-# Show framework information
-dotnet run --project tools/LaravelSharp.CLI -- about
-
-# Create a new API project
-dotnet run --project tools/LaravelSharp.CLI -- new MyApp --template api
-
-# Run a project development server
-dotnet run --project tools/LaravelSharp.CLI -- serve --project MyApp/MyApp.csproj --urls http://127.0.0.1:5092
-
-# Show CLI help
-dotnet run --project tools/LaravelSharp.CLI -- --help
-```
-
-Available templates:
-
-- `web`
-- `api`
-- `minimal`
-
-### Repository Structure
-
-```text
-src/
-  LaravelSharp.Core/
-  LaravelSharp.Http/
-  LaravelSharp.Routing/
-  LaravelSharp.Middleware/
-tools/
-  LaravelSharp.CLI/
-tests/
-  LaravelSharp.Routing.Tests/
-  LaravelSharp.Integration.Tests/
-samples/
-  HelloWorld/
-docs/
-templates/
-```
-
-### Contributing
-
-Contributions are welcome. Before submitting a change, read [CONTRIBUTING.md](CONTRIBUTING.md), then build and run the complete test suite.
-
-### License
-
-This project is licensed under the [MIT License](LICENSE).
+See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for implementation status and limitations.

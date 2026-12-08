@@ -8,6 +8,10 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="..\Website\Ui\Welcome.html"
+                      LogicalName="LaravelSharp.Website.Welcome.html" />
+    <EmbeddedResource Include="..\Website\style\app.css"
+                      LogicalName="LaravelSharp.Website.app.css" />
   </ItemGroup>
 
 </Project>

@@ -232,6 +232,8 @@ static int CreateProject(string name, string template)
     }
 
     Directory.CreateDirectory(target);
+    Directory.CreateDirectory(Path.Combine(target, "Controllers"));
+    Directory.CreateDirectory(Path.Combine(target, "Models"));
     var program = template switch
     {
         "api" => """
@@ -266,17 +268,36 @@ builder.Services.AddLaravelSharpHttp();
 
 var app = builder.Build();
 app.UseLaravelSharpHttp();
+app.UseStaticFiles();
+LaravelSharp.Route.Get("/", async () =>
+{
+    var file = Path.Combine(app.Environment.ContentRootPath, "Views", "Welcome.html");
+    return Response.Html(await File.ReadAllTextAsync(file));
+});
 app.MapLaravelSharpRoutes();
 app.Run();
 """
     };
     File.WriteAllText(Path.Combine(target, "Program.cs"), program);
 
+    if (template == "web")
+    {
+        Directory.CreateDirectory(Path.Combine(target, "Views"));
+        Directory.CreateDirectory(Path.Combine(target, "wwwroot", "css"));
+        File.WriteAllText(
+            Path.Combine(target, "Views", "Welcome.html"),
+            ReadEmbeddedWebsiteAsset("LaravelSharp.CLI.Website.Welcome.html"));
+        File.WriteAllText(
+            Path.Combine(target, "wwwroot", "css", "app.css"),
+            ReadEmbeddedWebsiteAsset("LaravelSharp.CLI.Website.app.css"));
+    }
+
     var repoRoot = FindRepositoryRoot(Directory.GetCurrentDirectory());
     string projectReferences;
     if (repoRoot is not null)
     {
         CopyFrameworkSources(repoRoot, target);
+        CopyWebsiteAssets(repoRoot, target);
         projectReferences = $$"""
   <ItemGroup>
     <ProjectReference Include="framework/LaravelSharp.Core/LaravelSharp.Core.csproj" />
@@ -306,6 +327,29 @@ app.Run();
 {{projectReferences}}
 </Project>
 """);
+
+    if (template == "web")
+    {
+        File.WriteAllText(Path.Combine(target, "README.md"), """
+# LaravelSharp web project
+
+## Run
+
+```bash
+dotnet run
+```
+
+## Customize
+
+- `Program.cs`: application startup and route definitions.
+- `Views/Welcome.html`: Welcome page HTML and content.
+- `wwwroot/css/app.css`: page styling.
+- `Controllers/` and `Models/`: add your own application code here.
+
+The generated `framework/` directory contains the framework source snapshot needed
+to build this project independently. Avoid editing it for normal UI customization.
+""");
+    }
 
     Console.WriteLine($"Created LaravelSharp {template} project '{name}'.");
     Console.WriteLine($"Run: cd {name} && dotnet run");
@@ -413,6 +457,29 @@ static void CopyFrameworkSources(string repoRoot, string target)
         var destination = Path.Combine(frameworkRoot, projectName);
         CopyDirectory(source, destination);
     }
+}
+
+static void CopyWebsiteAssets(string repoRoot, string target)
+{
+    foreach (var relativePath in new[]
+             {
+                 Path.Combine("Ui", "Welcome.html"),
+                 Path.Combine("style", "app.css")
+             })
+    {
+        var source = Path.Combine(repoRoot, "src", "Website", relativePath);
+        var destination = Path.Combine(target, "framework", "Website", relativePath);
+        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+        File.Copy(source, destination, overwrite: true);
+    }
+}
+
+static string ReadEmbeddedWebsiteAsset(string resourceName)
+{
+    using var stream = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName)
+        ?? throw new InvalidOperationException($"Embedded website asset '{resourceName}' was not found.");
+    using var reader = new StreamReader(stream);
+    return reader.ReadToEnd();
 }
 
 static void CopyDirectory(string source, string destination)

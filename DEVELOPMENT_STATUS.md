@@ -29,6 +29,9 @@
 - Real development server on default `localhost:8000`
 - `--host` and `--port` serve options
 - LaravelSharp Welcome Page with user `/` route priority
+- Generated web projects include editable `Views/Welcome.html` and `wwwroot/css/app.css`
+- Project customization and Login/Register/Password Reset/Blog status guides
+- Website assets, docs, and HelloWorld sample are organized under `src/Website/`
 
 ## In Progress
 
@@ -48,19 +51,18 @@
 
 - Solution build: passed, no warnings or errors
 - Routing tests: 7 passed
-- HTTP integration tests: 5 passed
+- HTTP integration tests: 7 passed
 - HTTP welcome and route-priority tests: included in integration suite
 - CLI tests: 6 passed
 
 ## Known Limitations
 
 - Database-backed commands are intentionally pending in Phase 2.
-- CLI project generation uses local project references when run inside this monorepo.
+- CLI project generation copies framework source into `framework/` so generated projects do not depend on the creator's checkout path.
 - Template caching, Blade-style rendering, and migration execution are pending.
 - `route:list` discovers route declarations from project source; assembly-level runtime discovery is pending.
 
 ## Next Steps
 
-1. Add named routes and constraint validation.
-2. Improve CLI route discovery.
-3. Implement Database and Query Builder for Phase 2.
+1. Implement Database and Query Builder for Phase 2.
+2. Then build ORM and migrations on the database layer.
