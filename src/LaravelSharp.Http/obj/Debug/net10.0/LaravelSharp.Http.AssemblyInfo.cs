@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LaravelSharp.Http")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc631dfe09ccd97b98c52df16de0d1f73152e2d4")]
 [assembly: System.Reflection.AssemblyProductAttribute("LaravelSharp.Http")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LaravelSharp.Http")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

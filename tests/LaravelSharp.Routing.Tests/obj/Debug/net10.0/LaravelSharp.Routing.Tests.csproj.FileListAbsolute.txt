@@ -99,3 +99,4 @@
 /workspaces/codespaces-blank/tests/LaravelSharp.Routing.Tests/obj/Debug/net10.0/LaravelSharp.Routing.Tests.pdb
 /workspaces/codespaces-blank/tests/LaravelSharp.Routing.Tests/obj/Debug/net10.0/LaravelSharp.Routing.Tests.genruntimeconfig.cache
 /workspaces/codespaces-blank/tests/LaravelSharp.Routing.Tests/obj/Debug/net10.0/ref/LaravelSharp.Routing.Tests.dll
+/workspaces/codespaces-blank/tests/LaravelSharp.Routing.Tests/obj/Debug/net10.0/LaravelSharp.Routing.Tests.sourcelink.json

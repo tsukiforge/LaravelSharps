@@ -102,3 +102,4 @@
 /workspaces/codespaces-blank/tests/LaravelSharp.Integration.Tests/obj/Debug/net10.0/LaravelSharp.Integration.Tests.pdb
 /workspaces/codespaces-blank/tests/LaravelSharp.Integration.Tests/obj/Debug/net10.0/LaravelSharp.Integration.Tests.genruntimeconfig.cache
 /workspaces/codespaces-blank/tests/LaravelSharp.Integration.Tests/obj/Debug/net10.0/ref/LaravelSharp.Integration.Tests.dll
+/workspaces/codespaces-blank/tests/LaravelSharp.Integration.Tests/obj/Debug/net10.0/LaravelSharp.Integration.Tests.sourcelink.json

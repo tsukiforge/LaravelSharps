@@ -18,6 +18,7 @@
 - HelloWorld sample
 - Routing unit tests
 - HTTP integration tests
+- Working `serve --project --urls` CLI execution
 
 ## In Progress
 

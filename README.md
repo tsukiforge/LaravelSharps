@@ -71,6 +71,9 @@ dotnet run --project tools/LaravelSharp.CLI -- about
 # Membuat proyek API baru
 dotnet run --project tools/LaravelSharp.CLI -- new MyApp --template api
 
+# Menjalankan server proyek
+dotnet run --project tools/LaravelSharp.CLI -- serve --project MyApp/MyApp.csproj --urls http://127.0.0.1:5092
+
 # Menampilkan bantuan
 dotnet run --project tools/LaravelSharp.CLI -- --help
 ```
@@ -172,6 +175,9 @@ dotnet run --project tools/LaravelSharp.CLI -- about
 
 # Create a new API project
 dotnet run --project tools/LaravelSharp.CLI -- new MyApp --template api
+
+# Run a project development server
+dotnet run --project tools/LaravelSharp.CLI -- serve --project MyApp/MyApp.csproj --urls http://127.0.0.1:5092
 
 # Show CLI help
 dotnet run --project tools/LaravelSharp.CLI -- --help

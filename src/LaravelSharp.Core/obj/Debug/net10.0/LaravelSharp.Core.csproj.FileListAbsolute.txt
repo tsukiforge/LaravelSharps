@@ -9,3 +9,4 @@
 /workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/refint/LaravelSharp.Core.dll
 /workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.pdb
 /workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/ref/LaravelSharp.Core.dll
+/workspaces/codespaces-blank/src/LaravelSharp.Core/obj/Debug/net10.0/LaravelSharp.Core.sourcelink.json
